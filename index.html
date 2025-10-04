@@ -1,0 +1,85 @@
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>level3</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+   <script src="../level3/script.js"></script>
+  <link rel="stylesheet" href="../level3/style.css">
+
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-6">
+
+  <div id="userCircle" tabindex="0" aria-label="قائمة المستخدم" title="قائمة المستخدم" style="display:none;"></div>
+  <div id="logoutPopup" role="button" tabindex="0" aria-label="تسجيل خروج">تسجيل خروج</div>
+
+  <!-- صفحة تسجيل الدخول -->
+  <div id="loginPage" role="form" aria-label="صفحة تسجيل الدخول">
+    <div id="loginMessage" role="alert" aria-live="assertive" style="min-height:1.5rem;"></div>
+    <input type="text" id="usernameInput" placeholder="الاسم" aria-label="اسم المستخدم" autocomplete="username" />
+    <input type="password" id="passwordInput" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="current-password" />
+    <button id="loginBtn" aria-label="تسجيل الدخول" style="background-color: white; color: #C9B194; border: 2px solid #C9B194; padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; width: 320px; max-width: 100%; margin: 0.5rem auto 0 auto; display: block; box-sizing: border-box; transition: background-color 0.2s, color 0.2s;">دخول</button>
+  </div>
+
+  <!-- الصفحة الرئيسية -->
+  <div id="home" class="flex justify-center gap-6 flex-wrap w-full max-w-[700px]" style="display:none;">
+    <div class="inner-box w-[120px] h-[120px]" id="number4_1digit">4 number</div>
+    <div class="inner-box locked w-[120px] h-[120px]" id="number5_1digit">5 number</div>
+    <div class="inner-box locked w-[120px] h-[120px]" id="number6_1digit">6 number</div>
+  </div>
+
+  <div id="pages" class="w-full max-w-[700px] mt-10" style="display:none;">
+
+    <!-- Quiz question pages -->
+    <div class="page hidden flex flex-col items-center gap-6" id="quizPageContainer" style="min-height: 300px;">
+
+      <div class="question-box" id="questionBox">
+        <div class="text-lg font-bold mb-2" id="questionTitle">السؤال 1</div>
+        <div class="question-numbers" id="questionNumbers"></div>
+        <input type="number" min="0" step="1" id="answerInput" aria-label="إجابة السؤال" class="mt-4 mx-auto" />
+        <button class="btn-primary hidden" id="nextBtn">التالي</button>
+        <button class="btn-primary hidden" id="showResultBtn">عرض النتيجة</button>
+      </div>
+
+      <button class="btn-primary hidden" id="backToPage1Btn">رجوع</button>
+    </div>
+
+    <!-- Result page -->
+    <div class="page hidden flex flex-col items-center gap-6" id="resultPage">
+      <div class="result-text" id="quizResult"></div>
+      <button class="btn-primary" id="resultBackBtn">رجوع</button>
+    </div>
+
+  </div>
+
+  <!-- مودال الشراء -->
+  <div id="purchaseModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle" aria-describedby="purchaseDesc">
+    <div id="purchaseContent" class="relative">
+      <button class="close-btn" aria-label="إغلاق" onclick="closePurchaseModal()">×</button>
+      <h2 id="purchaseTitle" class="mb-4 text-xl font-bold">شراء فتح المستوى</h2>
+      <p id="purchaseDesc" class="mb-4">لفتح هذا المستوى تحتاج إلى <span id="purchaseCost" class="font-extrabold"></span> نقطة.</p>
+      <button id="purchaseConfirmBtn">شراء</button>
+    </div>
+  </div>
+  <div class="area">
+    <ul class="circles">
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ul>
+  </div>
+
+<!-- <script src="https://unpkg.com/@supabase/supabase-js@2"></script> -->
+
+</body>
+</html>
